@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallucination</title>
+<meta name="description" content="Something new is coming.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InstrumentSerif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-normal-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Geist";src:url(/assets/fonts/Geist-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0a0a0a;--fg:#f4f2ee;--muted:rgba(244,242,238,.5);--line:rgba(244,242,238,.14);--accent:#e5322d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+main{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:28px 24px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px}
+.fall{position:relative;width:min(150px,32vw);aspect-ratio:636/530;animation:drift 9s ease-in-out infinite}
+.fall img{width:100%;height:100%;display:block}
+.fall::after{content:"";position:absolute;left:50%;bottom:-38px;width:60%;height:10px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(244,242,238,.12),transparent);animation:shadow 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(-10px) rotate(-3deg)}50%{transform:translateY(10px) rotate(3deg)}}
+@keyframes shadow{0%,100%{opacity:.5;width:50%}50%{opacity:1;width:66%}}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,11vw,124px);line-height:.95;letter-spacing:-.02em}
+p.tag{font-size:clamp(15px,2.2vw,18px);color:var(--muted);letter-spacing:.01em}
+p.tag span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted)}
+footer a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s}
+footer a:hover{border-color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.fall,.fall::after,p.tag span{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="center">
+    <div class="fall"><img src="/assets/omino.svg" alt=""></div>
+    <h1>Hallucination</h1>
+    <p class="tag"><span></span>Something new is coming.</p>
+  </div>
+  <footer>
+    <span>&copy; <span id="y">2026</span> Hallucination</span>
+    <a href="mailto:gethallucination@gmail.com">gethallucination@gmail.com</a>
+  </footer>
+</main>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
